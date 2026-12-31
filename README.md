@@ -38,10 +38,11 @@
 
 ## 测试
 
-在准备好本机运行时后，使用 PowerShell 7 运行以下命令。
+在准备好本机运行时后，使用 PowerShell 7 运行以下命令。全新检出时先单独构建进程监管器，避免多个测试进程同时进行首次编译。`clean:build` 会构建当前版本，并清理构建目录中的旧版监管器。
 
 ```powershell
 $env:WS_TEST_PWSH = (Get-Command pwsh.exe).Source
+npm run clean:build
 node --import ./test/project-temp.js --test --test-concurrency=2 test/*.test.js
 ```
 
