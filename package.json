@@ -1,0 +1,8 @@
+{
+  "name":"personal-workstation",
+  "private":true,
+  "version":"0.5.3",
+  "type":"module",
+  "engines":{"node":">=24"},
+  "scripts":{"start":"node src/launch.js start","stop":"node src/launch.js stop","test":"node --import ./test/project-temp.js --test test/*.test.js","check:codex":"node scripts/check-codex.js","clean:build":"node scripts/clean-build.js","build:python":"node scripts/build-python.js"}
+}

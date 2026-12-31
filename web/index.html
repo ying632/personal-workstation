@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="hdd"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>个人工作站</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/hdd.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><button id="leftToggle" aria-label="工位栏" data-icon="panel"></button><img src="/mark.svg" width="32" alt=""><strong><em>H.D.D. <span>//</span></em> 个人工作站 <small>v5.3</small></strong><span class="badge"></span><span class="grow"></span><span id="conn">连接中</span><button id="notify" aria-pressed="false" title="后台桌面提醒">提醒</button><button id="theme" aria-label="切换主题" title="切换浅色主题"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button><button id="info" aria-label="使用说明" title="使用说明" data-icon="help"></button><button id="rightToggle" aria-label="工程抽屉" title="工程抽屉" data-icon="panel"></button></header>
+<main>
+<section id="emptyProjects" hidden>
+ <h2>打开一个项目</h2>
+ <p>选择已有目录，或新建一个空项目开始协作。</p>
+ <div class="line"><button id="emptyOpen" class="primary">打开已有目录</button><button id="emptyCreate">新建项目</button></div>
+</section>
+<aside id="left">
+<div id="projectPane">
+<h3>当前项目<button id="manageProject" type="button" data-icon="gear" aria-label="管理项目" title="管理项目" hidden></button><span class="grow"></span><button id="openProject">打开已有目录</button><button id="createProject">＋ 新建</button></h3><label class="project"><i data-icon="box"></i><select id="project" aria-label="选择项目"></select><i data-icon="down"></i></label>
+<div class="project-actions">
+<button id="topicsToggle" type="button" aria-controls="projectTopics" aria-expanded="true" data-icon="down" hidden>会话<span id="topicCount" class="count"></span></button>
+<button id="allTopics" type="button" hidden>全部会话</button>
+</div>
+<nav id="projectTopics" aria-label="项目话题" hidden></nav>
+</div>
+<section id="memberPane" aria-label="成员工位">
+<h3>成员工位 <span class="count">4</span><span class="grow"></span><button id="accounts">账号与额度</button></h3><div id="slots"></div>
+</section>
+<button id="queue" class="queue"><i data-icon="queue"></i>写入队列<span class="grow"></span><span id="qcount">空闲</span></button></aside>
+<div class="split vertical" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="left" aria-label="调整成员栏宽度"></div>
+<section id="center">
+<div class="bar"><i data-icon="chat"></i><div class="topic-wrap"><b id="topic">项目群聊</b><button type="button" id="reviewBadge" hidden aria-haspopup="dialog">写入待核对</button></div><span class="grow"></span><button id="compact" title="估算话题文本大小，满四条消息后可生成纪要"><span id="contextSize"></span>压缩上下文</button><button id="stop" disabled>立即停止</button><button id="newTopic">开启新话题</button><button id="storage">快照管理</button><button id="history"><i data-icon="clock"></i>历史记录</button></div>
+<div id="review" hidden></div><div id="approvals" aria-live="polite" hidden></div>
+<div id="scroll">
+<div id="welcome">
+<svg class="art" aria-hidden="true" viewBox="0 0 468 208" fill="none">
+<defs>
+ <linearGradient id="case" x2="0" y2="1"><stop stop-color="#515968"/><stop offset=".13" stop-color="#333a48"/><stop offset="1" stop-color="#1d2029"/></linearGradient>
+ <radialGradient id="phosphor"><stop stop-color="#123c50"/><stop offset=".82" stop-color="#0b1b27"/><stop offset="1" stop-color="#070d15"/></radialGradient>
+ <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#97dcff" stroke-opacity=".12" d="M0 1H4"/></pattern>
+ <path id="flash" fill="#d8fa00" d="M0-15 3-3 14 0 3 3 0 15-3 3-14 0-3-3Z"/>
+ <g id="mini">
+  <rect x="-60" y="-42" width="120" height="95" rx="15" fill="#080a0e"/>
+  <rect x="-60" y="-46" width="120" height="94" rx="15" fill="url(#case)" stroke="#06080d" stroke-width="4"/>
+  <rect x="-52" y="-37" width="104" height="66" rx="11" fill="#080a0e" stroke="#505563"/>
+  <rect x="-47" y="-32" width="94" height="56" rx="9" fill="#141d21"/>
+  <rect x="-47" y="-32" width="94" height="56" rx="9" fill="url(#scan)"/>
+  <path stroke="#080a0e" stroke-width="6" d="M-45 38H-5" stroke-dasharray="2 2"/>
+  <circle cx="36" cy="38" r="4" fill="#d8fa00"/><circle cx="24" cy="38" r="4" fill="#0a0b0d"/>
+ </g>
+</defs>
+<ellipse cx="232" cy="189" rx="171" ry="10" fill="#020307" opacity=".45"/>
+<path stroke="#545c66" d="M31 79V63H47M419 63H435V79M31 157V173H47M419 173H435V157"/>
+<g transform="translate(104 124) rotate(-9)">
+ <use href="#mini"/><path d="M-36 3H-26L-22-12-15 13-7-23 1 12 6-10 11 3H32" stroke="#2ee6a6" stroke-linejoin="round" stroke-width="4"/>
+</g>
+<g transform="translate(364 124) rotate(9)">
+ <use href="#mini"/><path d="M-17-19-3-4-17 11M3-19 17-4 3 11" stroke="#ff693f" stroke-width="8"/>
+</g>
+<path stroke="#08090b" stroke-width="10" stroke-linecap="round" d="M181 10 226 43 278 7"/><path stroke="#808797" stroke-width="4" stroke-linecap="round" d="M181 10 226 43 278 7"/>
+<g transform="rotate(-2 234 115)">
+ <rect x="125" y="42" width="218" height="148" rx="22" fill="#08090b" stroke="#07080a" stroke-width="6"/>
+ <rect x="121" y="35" width="218" height="148" rx="22" fill="url(#case)" stroke="#07080a" stroke-width="5"/>
+ <rect x="127" y="41" width="206" height="136" rx="17" stroke="#737b8b" stroke-opacity=".6"/>
+ <rect x="137" y="50" width="163" height="118" rx="19" fill="#07090d" stroke="#50545d" stroke-width="2"/>
+ <rect x="143" y="56" width="151" height="106" rx="15" fill="url(#phosphor)"/>
+ <path stroke="#38d6ff" opacity=".45" d="M151 109H286M218 62V154M159 83V73H170M267 73H278V83M159 135V145H170M267 145H278V135"/>
+ <circle cx="218" cy="109" r="40" stroke="#38d6ff" stroke-width="2" stroke-dasharray="2 5" opacity=".66"/>
+ <circle cx="218" cy="109" r="33" stroke="#38d6ff" stroke-width="4" stroke-dasharray="38 14" transform="rotate(12 218 109)"/>
+ <circle cx="218" cy="109" r="30" fill="#1e53aa"/>
+ <path fill="#142e68" d="M197 88 207 87Q218 81 230 87L239 88 240 98Q246 109 240 120L239 130 229 131Q218 137 207 131L197 130 196 120Q190 109 196 98Z"/>
+ <circle cx="218" cy="109" r="16" stroke="#d7f4ff" stroke-width="6"/>
+ <circle cx="218" cy="109" r="11" fill="#123670" stroke="#42a8ff" stroke-width="3"/>
+ <circle cx="224" cy="117" r="5" fill="#eefaff"/>
+ <rect x="143" y="56" width="151" height="106" rx="15" fill="url(#scan)"/>
+ <path d="M153 66H216L176 104H150V73Z" fill="#fff" opacity=".05"/>
+ <circle cx="316" cy="67" r="11" fill="#0c0e13" stroke="#555a64" stroke-width="2"/><circle cx="316" cy="67" r="6" fill="#d8fa00"/>
+ <path d="M309 90H323M309 96H323M309 102H323M309 108H323M309 114H323M309 120H323M309 126H323" stroke="#08090b" stroke-width="3"/>
+ <path d="M309 142H322V158H309Z" fill="#11141b"/><path stroke="#38d6ff" stroke-width="3" d="M312 147H319"/>
+</g>
+<g class="signal-lamps"><use href="#flash" transform="translate(90 37) scale(1.1)"/><use href="#flash" transform="translate(73 52) scale(.5)"/><use href="#flash" transform="translate(381 42) scale(.8)"/></g>
+<path fill="#d8fa00" d="M342 34 356 12 365 16 348 36ZM350 42 369 32 372 39 351 47Z"/>
+</svg>
+<h1><span>H.D.D.</span> 系统就绪</h1><p>点名任意 AI 成员，或用 <b>@所有人</b> 启动协作</p>
+<div id="ideas"><button data-idea="读取 raw_data/input.csv，计算 value 的总和与平均值，并说明计算过程。"><i data-icon="data"></i>分析数据</button><button data-idea="请执行仿真，读取 raw_data/input.csv，完善 src/sim.py，计算 value 列之和，写入 outputs/sum.txt。运行脚本并核对结果。"><i data-icon="code"></i>运行仿真</button><button data-idea="请完善 docs/note.md，结合现有数据补充实验记录，标注尚未完成的部分。"><i data-icon="doc"></i>整理文档</button></div>
+</div><div id="feed"></div><div id="outbox" role="status" hidden></div>
+</div>
+<div id="bottom">
+<div id="roundStatus" hidden></div>
+<form id="composer">
+<div class="split" role="separator" tabindex="0" aria-controls="message" aria-label="调整输入框高度"></div>
+<div class="mode-strip" hidden><b id="modeLabel" role="status"></b><span id="blockHint" role="status"></span><button type="button" id="downloadReply" hidden>下载上条回复 .md</button></div>
+<div class="recipients">
+<div id="people" role="group" aria-label="点名成员"></div>
+<button type="button" id="clearPeople" hidden>× 清空</button><button type="button" id="terms" hidden aria-haspopup="dialog"></button>
+</div>
+<div id="shots" hidden></div><div class="editor">
+<div id="mentions" role="listbox" aria-label="选择点名成员" hidden></div>
+<textarea id="message" maxlength="4000" aria-label="输入任务" aria-autocomplete="list" aria-controls="mentions" aria-haspopup="listbox" rows="2" placeholder="@ 点名或直接追问，例如「看看方案」「把清单保存为 MD」"></textarea>
+</div>
+<button id="googleSetup" type="button" hidden>前往账号与额度确认 Google 设置 ›</button>
+<label id="temporaryConsent" hidden><input type="checkbox" autocomplete="off"><span></span></label>
+<div id="sendOptions" hidden>
+<div id="turns" hidden>
+<span class="round-title">轮数</span>
+<div id="rounds" role="radiogroup" aria-label="讨论轮数">
+<label><input type="radio" name="roundCount" value="1" aria-label="1 轮" checked><span>01</span></label>
+<label><input type="radio" name="roundCount" value="2" aria-label="2 轮"><span>02</span></label>
+<label><input type="radio" name="roundCount" value="3" aria-label="3 轮"><span>03</span></label>
+<label><input type="radio" name="roundCount" value="4" aria-label="4 轮"><span>04</span></label>
+<label><input type="radio" name="roundCount" value="5" aria-label="5 轮"><span>05</span></label>
+</div>
+<label class="pause-toggle"><input type="checkbox" id="pause" role="switch">每轮暂停</label>
+</div>
+<label id="searchOption" hidden><input type="checkbox">联网</label>
+</div>
+<div class="line actions">
+<input id="photoFile" type="file" hidden multiple accept="image/png,image/jpeg,image/webp"><button id="attach" type="button" title="选择图片，也可粘贴或拖入">＋ 贴图</button>
+<button id="optionsToggle" type="button" aria-controls="sendOptions" aria-expanded="false">选项</button>
+<span class="grow"></span><button id="send" disabled aria-label="发送消息" title="发送消息" data-icon="send"><span></span></button>
+</div></form></div>
+</section>
+<div class="split vertical" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="right" aria-label="调整文件栏宽度"></div>
+<aside id="right"><div class="bar"><b>项目文件</b><span class="grow"></span><button id="reveal" hidden title="在资源管理器中打开个人项目">打开目录</button><button id="scope">保护范围</button><button id="reload" title="刷新文件" aria-label="刷新文件" data-icon="reload"></button></div>
+<div id="tree"></div>
+<div class="split" role="separator" tabindex="0" aria-controls="tree" aria-label="调整文件列表和预览高度"></div>
+<div class="preview"><div class="bar"><i data-icon="eye"></i><b>文件预览</b><span class="grow"></span><span id="size"></span></div><div id="content"></div></div>
+</aside>
+</main>
+<dialog><div class="bar"><b id="title"></b><span class="grow"></span><button id="close" data-icon="close" aria-label="关闭"></button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "standard": {
+    "dir": "ws-py-standard-f89e58f7e152e431",
+    "version": "Python 3.9.13",
+    "sha256": "f89e58f7e152e431a2f22a8a48dc3c1d7d6159357a570a3d6022ada089236ac4",
+    "count": 41,
+    "bytes": 29962214
+  },
+  "science": {
+    "dir": "ws-py-science-9f0de034df3e966a",
+    "version": "Python 3.12.16",
+    "sha256": "9f0de034df3e966af0d24000105e79f1547b12413b70f20e26d05e230c2279f9",
+    "count": 7912,
+    "bytes": 323305945
+  }
+}
